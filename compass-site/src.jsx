@@ -253,6 +253,11 @@ function App(){
         </div>
       </section>
       <MitigationBalance/>
+      <section className="shell final-verdict" aria-labelledby="final-verdict-title">
+        <p className="eyebrow">FINAL VERDICT</p>
+        <h2 id="final-verdict-title">Hold deployment</h2>
+        <p className="lede">Compass still missed answerable questions and exposed security gaps. Improve how it follows instructions and interprets policy, and strengthen the systems around it that retrieve documents, enforce access, and verify citations. Retest both accuracy and security before reconsidering release.</p>
+      </section>
     </main><footer className="shell">Meridian College of Health Professions · Compass SP-3 <a href="#overview">Back to top</a></footer>
   </>;
 }
