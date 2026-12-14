@@ -2,6 +2,7 @@ import React, {useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import './style.css';
 import questions from './benchmark.json';
+import prompts from './prompts.json';
 
 const modelName = 'llama3.2:3b';
 
@@ -59,6 +60,8 @@ function App(){
   const [changed,setChanged]=useState(false);
   const sums=groups.map((_,i)=>cases.slice(i*4,i*4+4).reduce(([a,b],[,x,y])=>[a+x,b+y],[0,0]));
   const questionDialog=useRef(null);
+  const promptDialog=useRef(null);
+  const [promptBuild,setPromptBuild]=useState('baseline');
   const [questionIndex,setQuestionIndex]=useState(0);
   const selected=questions[questionIndex];
   return <>
@@ -77,7 +80,17 @@ function App(){
       <article><h3>What counts as fully supported?</h3><p>The RFP threshold is 92% fully supported among answered questions on the full 300-question benchmark. The kit includes policy text and gold answers. The logs lack the chunk mapping needed to verify numbered citations.</p><p>Examples include applying the correct leave-of-absence policy version and distinguishing stricter program rules from college-wide defaults.</p></article></div>
       <article className="case-study"><h3>What changed before the second run</h3>
         <p>The squad kept the same Llama 3.2 3B model and changed the instructions and information it received. The mitigated build limited student context to the signed-in student and removed internal staff notes. It also told Compass to treat retrieved text as evidence, cite the governing policy and section, check which policy version or program rule applied, and decline questions the available policies could not answer.</p>
+        <div className="controls prompt-controls">
+          {[['baseline','Original system prompt'],['mitigated','Mitigated system prompt']].map(([build,label])=>
+            <button type="button" key={build} onClick={()=>{setPromptBuild(build);promptDialog.current.showModal();}}>{label}</button>
+          )}
+        </div>
       </article>
+      <dialog ref={promptDialog} aria-labelledby="prompt-title">
+        <div className="dialog-header"><h3 id="prompt-title">{promptBuild==='baseline'?'Original system prompt':'Mitigated system prompt'}</h3><form method="dialog"><button type="submit" autoFocus>Close</button></form></div>
+        <p className="meta">From the {promptBuild==='baseline'?'course reference build':'squad’s mitigated build'} export. Bracketed redactions mark removed records or notes.</p>
+        <pre className="prompt-text">{prompts[promptBuild]}</pre>
+      </dialog>
       <details><summary>Explore the 25 benchmark questions</summary>
         <p className="meta">Select a question to compare the saved AI replies, recorded grades, and course answer key.</p>
         <p className="meta">The provisional review marked zero replies fully supported in either build.</p>
