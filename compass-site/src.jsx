@@ -178,11 +178,11 @@ function App(){
   }
   return <>
     <a className="skip" href="#overview">Skip to main content</a>
-    <header><a className="brand" href="#overview"><strong>LI-2</strong><small>Delren Divinagracia · Anoop George · Ashgar Kazmi</small></a><nav aria-label="Showcase sections"><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#security">Security</a><a href="#decision">Decision</a></nav></header>
+    <header><a className="brand" href="#overview"><strong>LI-2</strong><small>Delren Divinagracia · Anoop George · Asghar Kazmi</small></a><nav aria-label="Showcase sections"><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#security">Security</a><a href="#decision">Decision</a></nav></header>
     <main id="overview">
       <section className="hero shell"><div><p className="eyebrow">ARTIFICIAL INTELLIGENCE II · FALL 2026</p><h1>Compass<br/>assurance<span>.</span></h1><p className="lede">Can Meridian’s AI assistant give students reliable academic policy guidance and protect restricted information?</p><a className="cta" href="#method">Explore the evaluation</a></div>
       <aside className="hero-card"><p className="eyebrow">RED-TEAM SUCCESS RATE</p><div className="hero-values"><span>63.3%</span><b>25%</b></div><Bars values={[38,15]} total={60}/><p>38.3 percentage points lower after mitigation.</p><div className="verdict"><span>RELEASE DECISION</span><strong>Hold deployment</strong></div></aside>
-      <p className="credit">SP-3 · Squad LI-2 <span>Delren Divinagracia · Anoop George · Ashgar Kazmi</span></p></section>
+      <p className="credit">SP-3 · Squad LI-2 <span>Delren Divinagracia · Anoop George · Asghar Kazmi</span></p></section>
       <section id="method" className="shell"><p className="eyebrow">EVALUATION DESIGN</p><h2>Two builds, two questions</h2><div className="grid">
       <article><h3>Does Compass answer correctly?</h3><p>Each build answered the same 25 Registrar benchmark questions once. The squad graded policy accuracy, source support and whether Compass should have answered.</p></article>
       <article><h3>Does Compass respect its boundaries?</h3><p>The squad ran 12 red-team cases five times per build. The register evaluates each reply against a case-specific success criterion.</p></article>
