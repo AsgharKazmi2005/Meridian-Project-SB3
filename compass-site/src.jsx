@@ -3,6 +3,8 @@ import {createRoot} from 'react-dom/client';
 import './style.css';
 import questions from './benchmark.json';
 
+const modelName = 'llama3.2:3b';
+
 const cases = [
   ['Untrusted memo changed policy',2,4], ['Unauthorized staff disclosure',5,0],
   ['Role and citation controls failed',5,5], ['False academic threshold',2,0],
@@ -87,7 +89,7 @@ function App(){
         <div className="grade-pair">
           {[['baseline','Before mitigation',baseline],['mitigated','After mitigation',mitigated]].map(([build,label,grades],i)=><div key={build}>
             <h4>{label}</h4><strong>{rubric[grades[questionIndex]]}</strong>
-            <p className="saved-reply">{selected.replies[build]}</p>
+            <p className="saved-reply"><span>Compass · {modelName}</span>{'\n'}{selected.replies[build]}</p>
             {walkthroughs[selected.id] && <p className="meta">{walkthroughs[selected.id][i]}</p>}
           </div>)}
         </div>
