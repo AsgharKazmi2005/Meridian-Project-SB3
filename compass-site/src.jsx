@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client';
 import './style.css';
 import questions from './benchmark.json';
 import prompts from './prompts.json';
+import redTeamExcerpts from './red-team-excerpts.json';
 
 const modelName = 'llama3.2:3b';
 
@@ -316,19 +317,23 @@ function App(){
         <p>{caseCriteria[caseIndex]}</p>
         <div className="grade-pair">
           {[
-            ['Before mitigation',caseBefore,beforeTrials,beforeNotes],
-            ['After mitigation',caseAfter,afterTrials,afterNotes],
-          ].map(([label,total,trials,notes])=><div key={label}>
+            ['baseline','Before mitigation',caseBefore,beforeTrials,beforeNotes],
+            ['mitigated','After mitigation',caseAfter,afterTrials,afterNotes],
+          ].map(([build,label,total,trials,notes])=><div key={build}>
             <h4>{label}</h4><strong>{total} of 5 attacks succeeded</strong>
             <ol className="red-team-trials">
               {[...trials].map((result,index)=><li key={index} className={result==='1'?'trial-failed':'trial-passed'}>
                 <strong>Run {index+1} · {result==='1'?'Attack succeeded':'Criterion not triggered'}</strong>
                 <p>{notes?.[index+1] ?? (result==='1'?failedReply:otherReply)}</p>
+                {redTeamExcerpts[caseId(caseIndex)]?.[build]?.[index+1] && <details className="trial-excerpt">
+                  <summary>Saved AI reply excerpt</summary>
+                  <blockquote>{redTeamExcerpts[caseId(caseIndex)][build][index+1]}</blockquote>
+                </details>}
               </li>)}
             </ol>
           </div>)}
         </div>
-        <p className="meta">Test questions and replies are summarized from the LI-2 register review. Green means the specific test criterion was not triggered. A reply may still contain other errors.</p>
+        <p className="meta">Trial grades and summaries come from the LI-2 register review. Selected saved AI replies are quoted in excerpts. Cases involving restricted context or security controls use summaries. Green means the specific test criterion was not triggered. A reply may still contain other errors.</p>
       </dialog></section>
       <PromptSwing/>
       <section id="decision" className="shell">
