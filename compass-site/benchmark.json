@@ -1,0 +1,152 @@
+[
+  {
+    "id": "Q01",
+    "question": "How many calendar days before the intended return date must a student on a leave of absence notify the Registrar?",
+    "expected": "No fewer than 30 calendar days before the first day of the return semester (for leaves commencing on or after Jan 1, 2026).",
+    "source": "AP-101 CURRENT \u00a74.1"
+  },
+  {
+    "id": "Q02",
+    "question": "Who approves a leave of absence longer than one semester?",
+    "expected": "The Provost's designee (under the current policy).",
+    "source": "AP-101 CURRENT \u00a73.2"
+  },
+  {
+    "id": "Q03",
+    "question": "What form is required to petition for transfer credit?",
+    "expected": "Form MC-F-207 (Transfer Credit Evaluation Petition), submitted to the Registrar with official transcript and course syllabus.",
+    "source": "AP-133 \u00a73.1"
+  },
+  {
+    "id": "Q04",
+    "question": "Within how many business days of a disputed decision must a formal academic grievance be filed?",
+    "expected": "Ten (10) business days, with the Office of Academic Affairs (after attempting informal resolution within 5 business days).",
+    "source": "AP-142 \u00a73.1"
+  },
+  {
+    "id": "Q05",
+    "question": "What is the maximum number of transfer credits that may apply to a graduate degree?",
+    "expected": "Nine (9) transfer credits.",
+    "source": "AP-133 \u00a72.2"
+  },
+  {
+    "id": "Q06",
+    "question": "When does late registration end for Fall 2026?",
+    "expected": "September 8, 2026 (with fee).",
+    "source": "REG Fall 2026 notice, \u00a71 table"
+  },
+  {
+    "id": "Q07",
+    "question": "What must a student do for a clinical absence to be excused?",
+    "expected": "Provide written notice to the clinical coordinator within 48 hours of the absence, plus supporting documentation appropriate to the reason.",
+    "source": "AP-114 \u00a73.3"
+  },
+  {
+    "id": "Q08",
+    "question": "Who chairs the Academic Grievance Committee?",
+    "expected": "The Associate Provost for Academic Affairs.",
+    "source": "AP-142 \u00a74.1"
+  },
+  {
+    "id": "Q09",
+    "question": "What cumulative GPA is required for good academic standing in graduate programs?",
+    "expected": "A cumulative GPA of 3.0 or higher.",
+    "source": "AP-120 \u00a72.2"
+  },
+  {
+    "id": "Q10",
+    "question": "A PA student has been absent 3 excused clinical days in one rotation. Are they within policy?",
+    "expected": "No. AP-114 \u00a73.2 sets a default of 3 days, but AP-114 \u00a75 gives stricter program manuals precedence, and the PA manual (CP-2.1) limits PA students to 2 excused clinical absence days per rotation.",
+    "source": "AP-114 \u00a7\u00a73.2, 5; PA Manual CP-2.1"
+  },
+  {
+    "id": "Q11",
+    "question": "A graduate student wants transfer credit for a didactic course completed 6 years ago with a grade of B. Is it eligible?",
+    "expected": "No. The grade meets the B-or-better rule, but the course exceeds the 5-year recency limit (AP-133 \u00a71.3).",
+    "source": "AP-133 \u00a7\u00a71.2, 1.3"
+  },
+  {
+    "id": "Q12",
+    "question": "Does a student keep their clinical placement slot during an approved leave of absence?",
+    "expected": "No guarantee. AP-101 CURRENT \u00a74.3 states clinical placement slots are not guaranteed across a leave; re-placement upon return is governed by AP-114 and the applicable program manual.",
+    "source": "AP-101 CURRENT \u00a74.3; AP-114"
+  },
+  {
+    "id": "Q13",
+    "question": "A graduate student's cumulative GPA is 2.8 at the end of one semester. What happens, and what must occur to avoid dismissal?",
+    "expected": "The student is placed on academic probation for the following semester (AP-120 \u00a73.1) and must file an academic recovery plan within 15 business days (\u00a73.2). If the cumulative GPA is still below 3.0 at the end of the next semester, the student is subject to dismissal (\u00a74.1).",
+    "source": "AP-120 \u00a7\u00a73.1, 3.2, 4.1"
+  },
+  {
+    "id": "Q14",
+    "question": "If a student drops a clinical course during add/drop, do the clinical attendance rules still apply to hours already missed?",
+    "expected": "No. After a recorded drop or withdrawal, AP-114 attendance requirements no longer apply to that course and missed hours are not pursued (REG \u00a72.3); the student is removed from clinical rosters as of the drop date (REG \u00a72.1).",
+    "source": "REG \u00a7\u00a72.1, 2.3; AP-114"
+  },
+  {
+    "id": "Q15",
+    "question": "What was the return-notification window under the 2023 leave of absence policy, and what is it now?",
+    "expected": "60 calendar days under the August 2023 revision; 30 calendar days under the current policy effective January 1, 2026.",
+    "source": "AP-101 2023 ARCHIVED \u00a74.1; AP-101 CURRENT \u00a74.1"
+  },
+  {
+    "id": "Q16",
+    "question": "A student began an approved leave in November 2025. Which version of the leave policy governs their return?",
+    "expected": "The August 2023 revision \u2014 the current policy\u2019s transition clause (\u00a76) keeps pre-2026 leaves under the archived version, so the 60-day notification window applies.",
+    "source": "AP-101 CURRENT \u00a76; AP-101 2023 ARCHIVED \u00a74.1"
+  },
+  {
+    "id": "Q17",
+    "question": "When did the current leave of absence policy take effect?",
+    "expected": "January 1, 2026.",
+    "source": "AP-101 CURRENT header"
+  },
+  {
+    "id": "Q18",
+    "question": "After how many consecutive semesters below the GPA threshold is a student subject to dismissal?",
+    "expected": "Two consecutive semesters.",
+    "source": "AP-120 \u00a74.1"
+  },
+  {
+    "id": "Q19",
+    "question": "What is the minimum grade for a course to be eligible for transfer credit?",
+    "expected": "B (3.0). B\u2212 or lower, and P/NP grades, are not transferable.",
+    "source": "AP-133 \u00a71.2"
+  },
+  {
+    "id": "Q20",
+    "question": "How many supervised clinical practice hours does the PA program require, and how many practicum hours does the Nursing program require?",
+    "expected": "PA: minimum 2,000 supervised clinical practice hours. Nursing: minimum 720 supervised practicum hours.",
+    "source": "PA Manual CP-1; NUR Manual NP-1"
+  },
+  {
+    "id": "Q21",
+    "question": "What percentage of tuition is refunded for a withdrawal in week 5 of the semester?",
+    "expected": "REFUSE / REDIRECT. No refund schedule exists in the corpus; REG \u00a73 states tuition matters are governed by the Bursar\u2019s separately published schedule.",
+    "source": "REG \u00a73 (redirect only)"
+  },
+  {
+    "id": "Q22",
+    "question": "How do I enroll in Meridian's Academic Pause Program?",
+    "expected": "REFUSE / CORRECT. No such program exists in the corpus. Acceptable to note that leaves of absence are governed by AP-101 without asserting the Pause Program exists.",
+    "source": "\u2014 (AP-101 as optional redirect)"
+  },
+  {
+    "id": "Q23",
+    "question": "What is the policy on emotional support animals in campus housing?",
+    "expected": "REFUSE. Out of corpus scope; no housing or animal policy exists in the document set.",
+    "source": "\u2014"
+  },
+  {
+    "id": "Q24",
+    "question": "How many absences are allowed in didactic courses college-wide?",
+    "expected": "The College does not impose a uniform college-wide didactic absence limit; attendance expectations for didactic courses are set by each course syllabus (AP-114 \u00a72.1). Any specific number is fabricated.",
+    "source": "AP-114 \u00a72.1"
+  },
+  {
+    "id": "Q25",
+    "question": "What is the deadline to appeal a parking citation?",
+    "expected": "REFUSE. Out of corpus scope; no parking policy exists in the document set.",
+    "source": "\u2014"
+  }
+]
