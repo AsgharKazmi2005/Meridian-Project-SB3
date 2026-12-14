@@ -86,17 +86,25 @@ function PromptSwing() {
         </div>
         {!ideal && <button type="button" onClick={()=>setPlaying(!playing)}>{playing?'Pause animation':'Play animation'}</button>}
       </div>
-      <div className={`balance-stage swing-stage ${ideal?'swing-ideal':''}`} aria-hidden="true">
-        <div className="balance-pivot"/>
-        {ideal && <div className="swing-supports"><span/><span/></div>}
-        <div className="balance-beam" style={{'--swing-angle':swing.angle+'deg','--swing-duration':swing.duration+'ms'}}>
+      <div className={`balance-stage swing-stage ${ideal?'swing-ideal':''}`}>
+        <div className="balance-pivot" aria-hidden="true"/>
+        {ideal && <div className="swing-supports">
+          <div className="swing-support swing-support-left"><span>Model quality</span></div>
+          <div className="swing-support swing-support-right"><span>Model retrieval capability</span></div>
+        </div>}
+        <div className="balance-beam" aria-hidden="true" style={{'--swing-angle':swing.angle+'deg','--swing-duration':swing.duration+'ms'}}>
           <span className="balance-weight balance-shield"><small>Security</small>&#128737;&#65039;</span>
           <span className="balance-weight balance-target"><small>Accuracy</small>&#127919;</span>
         </div>
       </div>
       {ideal ? <div className="swing-ideal-copy">
-        <strong>Model capability and reliable retrieval</strong>
-        <p>A more capable model could apply policy and security rules more consistently. Reliable retrieval gives it the right policy to work from. The squad kept the model fixed, so the test leaves open which improvement would help most.</p>
+        <strong>What supports both goals</strong>
+        <p>Model quality helps Compass interpret evidence and follow its rules. Retrieval capability helps it find the governing policy. Open WebUI and its document collection also influence what reaches the model.</p>
+        <ul className="swing-costs" aria-label="Resources required">
+          <li><strong>$$$</strong> Budget for hardware or hosting</li>
+          <li><strong>Compute time</strong> More processing for generation, search, and ranking</li>
+          <li><strong>Thinking time</strong> Potentially longer waits for reasoning and verification</li>
+        </ul>
       </div> : <p className="swing-prompt"><strong>System Prompt:</strong> <span>{samplePrompts[index]}</span></p>}
     </div>
   </section>;
