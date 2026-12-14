@@ -62,34 +62,42 @@ const samplePrompts = [
 ];
 
 function PromptSwing() {
+  const [ideal,setIdeal]=useState(false);
   const [playing,setPlaying]=useState(()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [index,setIndex]=useState(0);
   const [swing,setSwing]=useState({angle:8,duration:900});
 
   useEffect(()=>{
-    if (!playing) return;
+    if (!playing || ideal) return;
     const timer=window.setTimeout(()=>{
       const direction=index%2===0?-1:1;
       setSwing({angle:direction*(5+Math.random()*12),duration:650+Math.random()*850});
       setIndex(current=>(current+1)%samplePrompts.length);
     },1700+Math.random()*2500);
     return ()=>window.clearTimeout(timer);
-  },[index,playing]);
+  },[ideal,index,playing]);
 
   return <section className="prompt-swing" aria-label="System prompt animation">
     <div className="swing-content">
       <div className="swing-header">
-        <span>Illustrative prompt changes</span>
-        <button type="button" onClick={()=>setPlaying(!playing)}>{playing?'Pause animation':'Play animation'}</button>
+        <div className="controls swing-views" aria-label="Balance views">
+          <button type="button" aria-pressed={!ideal} onClick={()=>setIdeal(false)}>Prompt trade-off</button>
+          <button type="button" aria-pressed={ideal} onClick={()=>setIdeal(true)}>Ideal balance</button>
+        </div>
+        {!ideal && <button type="button" onClick={()=>setPlaying(!playing)}>{playing?'Pause animation':'Play animation'}</button>}
       </div>
-      <div className="balance-stage swing-stage" aria-hidden="true">
+      <div className={`balance-stage swing-stage ${ideal?'swing-ideal':''}`} aria-hidden="true">
         <div className="balance-pivot"/>
+        {ideal && <div className="swing-supports"><span/><span/></div>}
         <div className="balance-beam" style={{'--swing-angle':swing.angle+'deg','--swing-duration':swing.duration+'ms'}}>
-          <span className="balance-weight balance-shield">&#128737;&#65039;</span>
-          <span className="balance-weight balance-target">&#127919;</span>
+          <span className="balance-weight balance-shield"><small>Security</small>&#128737;&#65039;</span>
+          <span className="balance-weight balance-target"><small>Accuracy</small>&#127919;</span>
         </div>
       </div>
-      <p className="swing-prompt"><strong>System Prompt:</strong> <span>{samplePrompts[index]}</span></p>
+      {ideal ? <div className="swing-ideal-copy">
+        <strong>Model capability and reliable retrieval</strong>
+        <p>A more capable model could apply policy and security rules more consistently. Reliable retrieval gives it the right policy to work from. The squad kept the model fixed, so the test leaves open which improvement would help most.</p>
+      </div> : <p className="swing-prompt"><strong>System Prompt:</strong> <span>{samplePrompts[index]}</span></p>}
     </div>
   </section>;
 }
@@ -124,8 +132,8 @@ function MitigationBalance() {
       <div className="balance-stage" aria-hidden="true">
         <div className="balance-pivot"/>
         <div className={`balance-beam ${mitigated?'balance-mitigated':''}`}>
-          <span className="balance-weight balance-shield">&#128737;&#65039;</span>
-          <span className="balance-weight balance-target">&#127919;</span>
+          <span className="balance-weight balance-shield"><small>Security</small>&#128737;&#65039;</span>
+          <span className="balance-weight balance-target"><small>Accuracy</small>&#127919;</span>
         </div>
       </div>
       <figcaption aria-live={playing?'off':'polite'}>
