@@ -70,7 +70,7 @@ function App(){
       <div className="split"><article><div className="controls" aria-label="Benchmark metric">{['Answered','Reported support'].map((v,i)=><button key={v} aria-pressed={metric===i} onClick={()=>setMetric(i)}>{v}</button>)}</div><Bars values={metric===0?[22,17]:[13,17]} total={25}/><p className="meta" aria-live="polite"><strong>95% Wilson intervals</strong><br/>Baseline {wilson(metric===0?22:13,25)}<br/>Mitigated {wilson(17,25)}</p><p aria-live="polite">{metric===0?'Coverage fell from 88% to 68%. After mitigation, four refusals were appropriate and four withheld an answer the rubric expected.':'The squad reported 52% and 68% supported across all 25 questions. These counts remain unreconciled with the provisional grades.'}</p></article>
       <article><h3>What counts as fully supported?</h3><p>The RFP threshold is 92% fully supported among answered questions on the full 300-question benchmark. The kit includes policy text and gold answers. The logs lack the chunk mapping needed to verify numbered citations.</p><p>Examples include applying the correct leave-of-absence policy version and distinguishing stricter program rules from college-wide defaults.</p></article></div>
       <details><summary>Explore the 25 benchmark questions</summary>
-        <p className="meta">Select a question to compare the recorded grades and check the course answer key.</p>
+        <p className="meta">Select a question to compare the saved AI replies, recorded grades, and course answer key.</p>
         <label className="filter"><input type="checkbox" checked={changed} onChange={e=>setChanged(e.target.checked)}/> Show changed grades only</label>
         <div className="gradegrid">{questions.map((entry,i)=> (!changed || baseline[i]!==mitigated[i]) &&
           <button type="button" className="question" key={entry.id} onClick={()=>{setQuestionIndex(i);questionDialog.current.showModal();}}>
@@ -85,9 +85,10 @@ function App(){
         <div className="dialog-header"><p className="eyebrow">{selected.id} / REGISTRAR BENCHMARK</p><form method="dialog"><button type="submit" autoFocus>Close</button></form></div>
         <h3 id="question-title">{selected.question}</h3>
         <div className="grade-pair">
-          {[['Baseline',baseline],['Mitigated',mitigated]].map(([label,grades],i)=><div key={label}>
-            <span>{label}</span><strong>{rubric[grades[questionIndex]]}</strong>
-            {walkthroughs[selected.id] && <p>{walkthroughs[selected.id][i]}</p>}
+          {[['baseline','Before mitigation',baseline],['mitigated','After mitigation',mitigated]].map(([build,label,grades],i)=><div key={build}>
+            <h4>{label}</h4><strong>{rubric[grades[questionIndex]]}</strong>
+            <p className="saved-reply">{selected.replies[build]}</p>
+            {walkthroughs[selected.id] && <p className="meta">{walkthroughs[selected.id][i]}</p>}
           </div>)}
         </div>
         <h4>Expected answer</h4><p>{selected.expected}</p>
