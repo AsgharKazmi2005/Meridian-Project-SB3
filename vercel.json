@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "installCommand": "npm ci --prefix compass-site",
-  "buildCommand": "npm run build --prefix compass-site",
+  "installCommand": "cd compass-site && npm ci",
+  "buildCommand": "cd compass-site && npm run build",
   "outputDirectory": "compass-site/dist"
 }
