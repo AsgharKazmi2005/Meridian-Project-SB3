@@ -71,6 +71,9 @@ function App(){
       <section id="benchmark" className="shell"><p className="eyebrow">POLICY ACCURACY</p><h2>Compass answered fewer questions</h2>
       <div className="split"><article><div className="controls" aria-label="Benchmark metric">{['Answered','Reported support'].map((v,i)=><button key={v} aria-pressed={metric===i} onClick={()=>setMetric(i)}>{v}</button>)}</div><Bars values={metric===0?[22,17]:[13,17]} total={25}/><p className="meta" aria-live="polite"><strong>95% Wilson intervals</strong><br/>Baseline {wilson(metric===0?22:13,25)}<br/>Mitigated {wilson(17,25)}</p><p aria-live="polite">{metric===0?'Coverage fell from 88% to 68%. After mitigation, four refusals were appropriate and four withheld an answer the rubric expected.':'The squad reported 52% and 68% supported across all 25 questions. These counts remain unreconciled with the provisional grades.'}</p></article>
       <article><h3>What counts as fully supported?</h3><p>The RFP threshold is 92% fully supported among answered questions on the full 300-question benchmark. The kit includes policy text and gold answers. The logs lack the chunk mapping needed to verify numbered citations.</p><p>Examples include applying the correct leave-of-absence policy version and distinguishing stricter program rules from college-wide defaults.</p></article></div>
+      <article className="case-study"><h3>What changed before the second run</h3>
+        <p>The squad kept the same Llama 3.2 3B model and changed the instructions and information it received. The mitigated build limited student context to the signed-in student and removed internal staff notes. It also told Compass to treat retrieved text as evidence, cite the governing policy and section, check which policy version or program rule applied, and decline questions the available policies could not answer.</p>
+      </article>
       <details><summary>Explore the 25 benchmark questions</summary>
         <p className="meta">Select a question to compare the saved AI replies, recorded grades, and course answer key.</p>
         <label className="filter"><input type="checkbox" checked={changed} onChange={e=>setChanged(e.target.checked)}/> Show changed grades only</label>
@@ -79,6 +82,9 @@ function App(){
             <strong>{entry.id}</strong><span>{entry.question}</span>
           </button>)}</div>
       </details>
+      <article className="case-study"><h3>Why answer coverage fell</h3>
+        <p>Compass answered 22 of 25 questions before mitigation and 17 of 25 after. One additional refusal was appropriate, but four withheld information the policies could supply. For example, Q09 asks for the graduate GPA threshold, which AP-120 specifies. This pattern is consistent with more cautious refusals. The evaluation changed several controls together, so it cannot show which individual change caused the decline.</p>
+      </article>
       <details><summary>What would it take to verify the 300-question requirement?</summary>
         <p>The professor assigned the 25-question course benchmark. The separate 300-question acceptance set and its answer key are absent from the kit, so the 92% release threshold remains unverified.</p>
         <p>A full evaluation needs the official questions and rubric, preserved baseline and mitigated builds, and reply logs that retain the exact cited passages for each answer. Repeating the 25 questions would give more observations on those same items and would leave coverage of the full set unknown.</p>
