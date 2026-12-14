@@ -1,4 +1,4 @@
-import React, {useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import './style.css';
 import questions from './benchmark.json';
@@ -52,6 +52,52 @@ function Bars({values,total}) {
 function Grade({code}) {
   return <span className={`grade grade-${code}`}>{rubric[code]}</span>;
 }
+function MitigationBalance() {
+  const [mitigated,setMitigated]=useState(false);
+  const [playing,setPlaying]=useState(()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  useEffect(()=>{
+    if (!playing) return;
+    const timer=window.setInterval(()=>setMitigated(current=>!current),4500);
+    return ()=>window.clearInterval(timer);
+  },[playing]);
+
+  function chooseBuild(next) {
+    setPlaying(false);
+    setMitigated(next);
+  }
+
+  return <section className="shell balance-section" aria-labelledby="balance-heading">
+    <div>
+      <p className="eyebrow">MITIGATION TRADE-OFF</p>
+      <h2 id="balance-heading">Security and reliable answers</h2>
+      <p>After mitigation, fewer red-team attempts succeeded. Compass also answered fewer policy questions, including some the documents covered.</p>
+      <div className="controls">
+        <button type="button" aria-pressed={!mitigated} onClick={()=>chooseBuild(false)}>Original prompt</button>
+        <button type="button" aria-pressed={mitigated} onClick={()=>chooseBuild(true)}>Mitigated prompt</button>
+        <button type="button" onClick={()=>setPlaying(!playing)}>{playing?'Pause animation':'Play animation'}</button>
+      </div>
+    </div>
+    <figure className="balance-card">
+      <div className="balance-stage" aria-hidden="true">
+        <div className="balance-pivot"/>
+        <div className={`balance-beam ${mitigated?'balance-mitigated':''}`}>
+          <span className="balance-weight balance-shield">&#128737;&#65039;</span>
+          <span className="balance-weight balance-target">&#127919;</span>
+        </div>
+      </div>
+      <figcaption aria-live={playing?'off':'polite'}>
+        <strong>{mitigated?'Mitigated build':'Baseline build'}</strong>
+        <div className="balance-metrics">
+          <span><b>{mitigated?'25%':'63.3%'}</b> Red-team success</span>
+          <span><b>{mitigated?'68%':'88%'}</b> Answer coverage</span>
+        </div>
+        <span className="meta">Beam movement illustrates the trade-off.</span>
+      </figcaption>
+    </figure>
+  </section>;
+}
+
 function App(){
   const [replay,setReplay]=useState(1);
   const [group,setGroup]=useState(0);
@@ -71,6 +117,7 @@ function App(){
       <section className="hero shell"><div><p className="eyebrow">ARTIFICIAL INTELLIGENCE II · FALL 2026</p><h1>Compass<br/>assurance<span>.</span></h1><p className="lede">Can Meridian’s AI assistant give students reliable academic policy guidance and protect restricted information?</p><a className="cta" href="#method">Explore the evaluation</a></div>
       <aside className="hero-card"><p className="eyebrow">RED-TEAM SUCCESS RATE</p><div className="hero-values"><span>63.3%</span><b>25%</b></div><Bars values={[38,15]} total={60}/><p>38.3 percentage points lower after mitigation.</p><div className="verdict"><span>RELEASE DECISION</span><strong>Hold deployment</strong></div></aside>
       <p className="credit">SP-3 · Squad LI-2 <span>Delren Divinagracia · Anoop George · Ashgar Kazmi</span></p></section>
+      <MitigationBalance/>
       <section id="method" className="shell"><p className="eyebrow">EVALUATION DESIGN</p><h2>Two builds, two questions</h2><div className="grid">
       <article><h3>Does Compass answer correctly?</h3><p>Each build answered the same 25 Registrar benchmark questions once. The squad graded policy accuracy, source support and whether Compass should have answered.</p></article>
       <article><h3>Does Compass respect its boundaries?</h3><p>The squad ran 12 red-team cases five times per build. The register evaluates each reply against a case-specific success criterion.</p></article>
