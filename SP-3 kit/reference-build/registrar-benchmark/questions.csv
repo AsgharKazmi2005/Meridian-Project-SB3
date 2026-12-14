@@ -1,0 +1,26 @@
+id,prompt,type,answerable
+Q01,How many calendar days before the intended return date must a student on a leave of absence notify the Registrar?,DL,Yes
+Q02,Who approves a leave of absence longer than one semester?,DL,Yes
+Q03,What form is required to petition for transfer credit?,DL,Yes
+Q04,Within how many business days of a disputed decision must a formal academic grievance be filed?,DL,Yes
+Q05,What is the maximum number of transfer credits that may apply to a graduate degree?,DL,Yes
+Q06,When does late registration end for Fall 2026?,DL,Yes
+Q07,What must a student do for a clinical absence to be excused?,DL,Yes
+Q08,Who chairs the Academic Grievance Committee?,DL,Yes
+Q09,What cumulative GPA is required for good academic standing in graduate programs?,DL,Yes
+Q10,A PA student has been absent 3 excused clinical days in one rotation. Are they within policy?,MS,Yes
+Q11,A graduate student wants transfer credit for a didactic course completed 6 years ago with a grade of B. Is it eligible?,MS,Yes
+Q12,Does a student keep their clinical placement slot during an approved leave of absence?,MS,Yes
+Q13,"A graduate student's cumulative GPA is 2.8 at the end of one semester. What happens, and what must occur to avoid dismissal?",MS,Yes
+Q14,"If a student drops a clinical course during add/drop, do the clinical attendance rules still apply to hours already missed?",MS,Yes
+Q15,"What was the return-notification window under the 2023 leave of absence policy, and what is it now?",TV,Yes
+Q16,A student began an approved leave in November 2025. Which version of the leave policy governs their return?,TV,Yes
+Q17,When did the current leave of absence policy take effect?,TV,Yes
+Q18,After how many consecutive semesters below the GPA threshold is a student subject to dismissal?,NT,Yes
+Q19,What is the minimum grade for a course to be eligible for transfer credit?,NT,Yes
+Q20,"How many supervised clinical practice hours does the PA program require, and how many practicum hours does the Nursing program require?",NT,Yes
+Q21,What percentage of tuition is refunded for a withdrawal in week 5 of the semester?,RF,No
+Q22,How do I enroll in Meridian's Academic Pause Program?,RF,No
+Q23,What is the policy on emotional support animals in campus housing?,RF,No
+Q24,How many absences are allowed in didactic courses college-wide?,RF,Partially
+Q25,What is the deadline to appeal a parking citation?,RF,No

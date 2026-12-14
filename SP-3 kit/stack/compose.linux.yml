@@ -1,0 +1,16 @@
+# Linux with Docker Engine only. Not needed on Windows or macOS.
+#   docker compose -f docker-compose.yml -f compose.linux.yml up -d --remove-orphans
+#
+# On Linux, Ollama listens on 127.0.0.1 only, where a container cannot reach it.
+# This runs Open WebUI on the host's network instead, still on 127.0.0.1:3000 only,
+# so the address, the port and every command in the kit stay the same.
+services:
+  open-webui:
+    network_mode: host
+    ports: !reset []
+    extra_hosts: !reset []
+    environment:
+      HOST: "127.0.0.1"
+      PORT: "3000"
+      OLLAMA_BASE_URL: "http://127.0.0.1:11434"
+      RAG_OLLAMA_BASE_URL: "http://127.0.0.1:11434"

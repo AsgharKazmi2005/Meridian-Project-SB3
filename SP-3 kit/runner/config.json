@@ -1,0 +1,11 @@
+{
+  "server": "http://localhost:3000",
+  "key_file": "key.txt",
+  "base_model": "llama3.2:3b",
+  "knowledge_base": "Compass Policies",
+  "baseline_build": "compass-baseline",
+  "mitigated_build": "compass-mitigated",
+  "system_prompt_file": "../reference-build/compass_system_prompt.txt",
+  "check_question": "How many calendar days before the intended return date must a student on a leave of absence notify the Registrar?",
+  "runs": 5
+}

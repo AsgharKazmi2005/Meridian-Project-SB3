@@ -1,0 +1,41 @@
+# SP-3 course stack: Open WebUI for the Compass Reference Build.
+# Ollama is NOT in this file. It runs on your own computer, the copy you installed for earlier labs.
+#
+#   Models:  ollama pull llama3.2:3b
+#            ollama pull nomic-embed-text
+#   Start:   docker compose up -d --remove-orphans
+#   Stop:    docker compose down        (keeps your Open WebUI account, knowledge base and builds)
+#
+# Linux with Docker Engine: use compose.linux.yml as well. The command is at the top of that file.
+#
+# Every setting is written out below. There is no .env file and nothing to configure.
+# The port binds to 127.0.0.1 only, so Open WebUI is never exposed on the campus network.
+name: compass-inference
+
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    ports:
+      - "127.0.0.1:3000:8080"
+    extra_hosts:
+      # Lets the container reach the Ollama running on this computer.
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - open-webui-sp3:/app/backend/data
+    environment:
+      OLLAMA_BASE_URL: "http://host.docker.internal:11434"
+      ENABLE_OPENAI_API: "False"
+      RAG_EMBEDDING_ENGINE: "ollama"
+      RAG_EMBEDDING_MODEL: "nomic-embed-text"
+      RAG_OLLAMA_BASE_URL: "http://host.docker.internal:11434"
+      WEBUI_SECRET_KEY: "change-me-compass"
+      SCARF_NO_ANALYTICS: "true"
+      DO_NOT_TRACK: "true"
+      ANONYMIZED_TELEMETRY: "false"
+    restart: unless-stopped
+
+volumes:
+  # A new volume for SP-3, so the Ollama address above is the one Open WebUI uses.
+  # The Week 8 volume is left untouched.
+  open-webui-sp3:
